@@ -25,7 +25,7 @@ class LeafNode(HTMLNode):
 
     def to_html(self):
         if self.value is None:
-            raise ValueError
+            raise ValueError("No value")
         elif self.tag is None:
             return self.value
         else:
@@ -33,3 +33,17 @@ class LeafNode(HTMLNode):
         
     def __repr__(self):
         return f"LeafNode({self.tag}, {self.value}, {self.props})"
+
+class ParentNode(HTMLNode):
+    def __init__(self, tag, children, props=None):
+        super().__init__(tag, children, props)
+
+    def to_html(self):
+        if self.tag is None:
+            raise ValueError("No tag")
+        elif self.children is None:
+            raise ValueError("No child node")
+        else:
+            def leaf(children):
+                return LeafNode.to_html(children[0]) + leaf(children[1:])
+            return f"<{self.tag}>{leaf(self.children)}</{self.tag}>"
