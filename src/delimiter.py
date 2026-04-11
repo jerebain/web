@@ -10,9 +10,9 @@ def split_nodes_delimiter(old_nodes, delimiter, text_type):
         if len(new_node_split) % 2 == 0:
             raise Exception("that is invalid Markdown syntax")
         for s in range(len(new_node_split)):
-            if new_node_split[s] == "":
+            if new_node_split[s].strip() == "":
                 continue
-            if s % 2 == 0:
+            elif s % 2 == 0:
                 new_node.append(TextNode(new_node_split[s], TextType.TEXT))
             else:
                 new_node.append(TextNode(new_node_split[s], text_type))

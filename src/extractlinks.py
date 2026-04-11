@@ -29,6 +29,8 @@ def split_nodes_image(old_nodes):
             new_node.append(TextNode(past, TextType.TEXT))
             new_node.append(TextNode(alt, TextType.IMAGE, link))
             original = sections[1]
+        if original.strip() != "":
+            new_node.append(TextNode(original, TextType.TEXT))
     return new_node
 
 def split_nodes_link(old_nodes):
@@ -49,4 +51,6 @@ def split_nodes_link(old_nodes):
             new_node.append(TextNode(past, TextType.TEXT))
             new_node.append(TextNode(alt, TextType.LINK, link))
             original = sections[1]
+        if original.strip() != "":
+            new_node.append(TextNode(original, TextType.TEXT))
     return new_node
