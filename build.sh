@@ -1,1 +1,1 @@
-python3 src/main.py "/jerebain/"
+python3 src/main.py "/web/"
